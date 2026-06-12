@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora Fashion Admin | Store Management</title>
+  <meta name="theme-color" content="#090d1f" />
+  <link rel="icon" href="assets/velora-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <div class="background-glow" aria-hidden="true"></div>
+
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card reveal">
+      <img src="assets/velora-logo.svg" alt="Velora Fashion Store logo" />
+      <p class="eyebrow">Admin login</p>
+      <h1>Manage your fashion store.</h1>
+      <p class="muted">Default login: <strong>admin</strong> / <strong>admin123</strong>. Change these details inside Settings after opening the system.</p>
+      <form id="loginForm">
+        <label>Username<input id="loginUser" type="text" value="admin" required /></label>
+        <label>Password<input id="loginPass" type="password" value="admin123" required /></label>
+        <button class="btn primary full" type="submit">Open Dashboard</button>
+        <a class="btn secondary full" href="index.html">Back to Store</a>
+      </form>
+      <p class="login-error" id="loginError"></p>
+    </div>
+  </section>
+
+  <main class="admin-app hidden" id="adminApp">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html"><img src="assets/velora-logo.svg" alt="Velora Fashion Store logo" /></a>
+      <button class="admin-tab active" data-tab="dashboard">Dashboard</button>
+      <button class="admin-tab" data-tab="products">Products</button>
+      <button class="admin-tab" data-tab="orders">Orders</button>
+      <button class="admin-tab" data-tab="settings">Settings</button>
+      <a class="admin-tab link" href="index.html">View Store</a>
+      <button class="admin-tab danger" id="logoutBtn" type="button">Logout</button>
+    </aside>
+
+    <section class="admin-content">
+      <header class="admin-topbar">
+        <div>
+          <p class="eyebrow">Velora control center</p>
+          <h1 id="adminTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn secondary" id="exportBtn" type="button">Export Orders CSV</button>
+          <button class="btn primary" id="backupBtn" type="button">Backup Data</button>
+        </div>
+      </header>
+
+      <section class="admin-panel active" id="dashboardPanel">
+        <div class="admin-stats">
+          <article><span>Total Products</span><strong id="statProducts">0</strong></article>
+          <article><span>Total Orders</span><strong id="statOrders">0</strong></article>
+          <article><span>Total Revenue</span><strong id="statRevenue">LKR 0</strong></article>
+          <article><span>Low Stock</span><strong id="statLowStock">0</strong></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="admin-card"><h2>Recent Orders</h2><div id="recentOrders" class="mini-list"></div></article>
+          <article class="admin-card"><h2>Low Stock Products</h2><div id="lowStockList" class="mini-list"></div></article>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="productsPanel">
+        <div class="admin-grid-two">
+          <article class="admin-card">
+            <h2 id="productFormTitle">Add Product</h2>
+            <form id="productForm" class="admin-form">
+              <input type="hidden" id="productId" />
+              <label>Product Name<input id="productName" type="text" placeholder="Example: Premium Satin Shirt" required /></label>
+              <label>Category<input id="productCategory" type="text" list="categoryList" placeholder="Women / Men / Accessories" required /></label>
+              <datalist id="categoryList"></datalist>
+              <label>Price LKR<input id="productPrice" type="number" min="0" step="100" required /></label>
+              <label>Stock Quantity<input id="productStock" type="number" min="0" step="1" required /></label>
+              <label>Image Path<input id="productImage" type="text" placeholder="assets/satin-shirt.svg" required /></label>
+              <label>Badge<input id="productBadge" type="text" placeholder="New / Hot / Limited" /></label>
+              <label>Description<textarea id="productDescription" rows="4" placeholder="Short product description"></textarea></label>
+              <div class="form-actions">
+                <button class="btn primary" type="submit">Save Product</button>
+                <button class="btn secondary" id="resetProductForm" type="button">Reset</button>
+              </div>
+            </form>
+          </article>
+          <article class="admin-card wide-card">
+            <div class="card-head"><h2>Product Inventory</h2><input id="adminProductSearch" type="search" placeholder="Search products..." /></div>
+            <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productTable"></tbody></table></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="ordersPanel">
+        <article class="admin-card">
+          <div class="card-head"><h2>Customer Orders</h2><input id="orderSearch" type="search" placeholder="Search customer or order ID..." /></div>
+          <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orderTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="admin-panel" id="settingsPanel">
+        <div class="admin-grid-two">
+          <article class="admin-card">
+            <h2>Store Settings</h2>
+            <form id="settingsForm" class="admin-form">
+              <label>Store Name<input id="settingStoreName" type="text" required /></label>
+              <label>WhatsApp Number<input id="settingWhatsapp" type="text" placeholder="94712345678" required /></label>
+              <label>Email<input id="settingEmail" type="email" /></label>
+              <label>Currency<input id="settingCurrency" type="text" required /></label>
+              <label>Shipping Fee<input id="settingShipping" type="number" min="0" step="100" required /></label>
+              <label>Announcement<textarea id="settingAnnouncement" rows="3"></textarea></label>
+              <button class="btn primary" type="submit">Save Settings</button>
+            </form>
+          </article>
+          <article class="admin-card">
+            <h2>Security & Data</h2>
+            <form id="credentialsForm" class="admin-form">
+              <label>Admin Username<input id="settingAdminUser" type="text" required /></label>
+              <label>Admin Password<input id="settingAdminPass" type="password" required /></label>
+              <button class="btn secondary" type="submit">Update Login</button>
+            </form>
+            <div class="data-actions">
+              <button class="btn secondary full" id="restoreBtn" type="button">Restore Backup JSON</button>
+              <input class="hidden" id="restoreInput" type="file" accept="application/json" />
+              <button class="btn ghost full" id="resetDemoBtn" type="button">Reset Demo Data</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="order-modal" id="orderModal">
+    <div class="order-modal-card">
+      <button class="close-button" id="closeOrderModal" type="button">×</button>
+      <p class="eyebrow">Order details</p>
+      <div id="orderModalBody"></div>
+    </div>
+  </dialog>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora Fashion Store | Modern Online Fashion Shop</title>
+  <meta name="description" content="A modern integrated fashion store website with products, categories, cart, WhatsApp ordering, and admin-ready product management." />
+  <meta name="theme-color" content="#090d1f" />
+  <link rel="icon" href="assets/velora-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="home">
+    <nav class="navbar container">
+      <a class="brand" href="#home" aria-label="Velora Fashion Store home">
+        <img src="assets/velora-logo.svg" alt="Velora Fashion Store logo" />
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html" class="admin-link">Admin</a>
+      </div>
+      <button class="icon-button cart-open" type="button" aria-label="Open cart">
+        <span>🛍️</span><strong id="cartCount">0</strong>
+      </button>
+    </nav>
+
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">New generation fashion commerce</p>
+        <h1>Sell fashion online with a modern smart store.</h1>
+        <p class="hero-lead">A complete fashion store system with product cards, categories, cart, WhatsApp order, customer records, and admin-ready management.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#shop">Explore Collection</a>
+          <a class="btn secondary" href="admin.html">Open Admin Panel</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong id="metricProducts">12</strong><span>Products</span></div>
+          <div><strong>5</strong><span>Categories</span></div>
+          <div><strong>100%</strong><span>Mobile ready</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="fashion-card card-one"><img src="assets/emerald-dress.svg" alt="Emerald dress product preview" /></div>
+        <div class="fashion-card card-two"><img src="assets/satin-shirt.svg" alt="Satin shirt product preview" /></div>
+        <div class="fashion-card card-three"><img src="assets/lux-handbag.svg" alt="Luxury handbag product preview" /></div>
+        <div class="floating-chip chip-one">WhatsApp Order</div>
+        <div class="floating-chip chip-two">Live Stock</div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="collection-strip" id="collections">
+      <div class="container strip-grid">
+        <article><span>01</span><strong>Women</strong><small>Dresses, sets, accessories</small></article>
+        <article><span>02</span><strong>Men</strong><small>Shirts, tees, blazers</small></article>
+        <article><span>03</span><strong>Streetwear</strong><small>Hoodies, cargo, sneakers</small></article>
+        <article><span>04</span><strong>Accessories</strong><small>Bags, watches, scarves</small></article>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Shop system</p>
+          <h2>Product cards, categories, quick cart, and WhatsApp checkout.</h2>
+          <p>Use the admin panel to add products, change prices, manage stock, and view orders. This customer page updates automatically from saved store data.</p>
+        </div>
+
+        <div class="shop-toolbar reveal">
+          <div class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search product, category, or tag..." autocomplete="off" />
+          </div>
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+          </select>
+          <select id="sortFilter" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="stock">Stock Available</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <h3>No products found</h3>
+          <p>Try changing the category filter or search keyword.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Integrated features</p>
+          <h2>Everything a new fashion shop needs to start selling.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span>🧾</span><h3>WhatsApp Order</h3><p>Customers can checkout with a ready-made WhatsApp order message.</p></article>
+          <article class="feature-card reveal"><span>📦</span><h3>Stock Control</h3><p>Stock reduces after orders and low-stock products are highlighted.</p></article>
+          <article class="feature-card reveal"><span>🧑‍💼</span><h3>Customer Records</h3><p>Checkout data is saved into order history for future follow-up.</p></article>
+          <article class="feature-card reveal"><span>📊</span><h3>Admin Analytics</h3><p>Dashboard shows revenue, order count, products, and low-stock items.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="contact">
+      <div class="container cta-card reveal">
+        <div>
+          <p class="eyebrow">Ready for clients</p>
+          <h2>Use this as a fashion store demo project for Nova Code Studio.</h2>
+          <p>Replace demo products, update WhatsApp number, upload client photos, and publish as a premium online fashion shop.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn primary" href="admin.html">Manage Store</a>
+          <button class="btn secondary cart-open" type="button">Open Cart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Your bag</p>
+        <h2>Order summary</h2>
+      </div>
+      <button class="close-button" id="closeCart" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="totals-line"><span>Subtotal</span><strong id="subtotalText">LKR 0</strong></div>
+      <div class="totals-line"><span>Shipping</span><strong id="shippingText">LKR 0</strong></div>
+      <div class="totals-line grand"><span>Total</span><strong id="totalText">LKR 0</strong></div>
+      <button class="btn primary full" id="checkoutBtn" type="button">Checkout with WhatsApp</button>
+      <button class="btn ghost full" id="clearCartBtn" type="button">Clear cart</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <dialog class="checkout-modal" id="checkoutModal">
+    <form method="dialog" class="checkout-form" id="checkoutForm">
+      <button class="close-button modal-close" type="button" id="closeCheckout" aria-label="Close checkout">×</button>
+      <p class="eyebrow">Checkout</p>
+      <h2>Customer details</h2>
+      <label>Name<input id="customerName" type="text" placeholder="Customer name" required /></label>
+      <label>Phone<input id="customerPhone" type="tel" placeholder="Phone number" required /></label>
+      <label>Address<textarea id="customerAddress" rows="3" placeholder="Delivery address"></textarea></label>
+      <label>Notes<textarea id="customerNotes" rows="2" placeholder="Size, color, or delivery note"></textarea></label>
+      <button class="btn primary full" type="submit">Send WhatsApp Order</button>
+      <small>Order will save locally and open WhatsApp with a ready message.</small>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><img src="assets/velora-logo.svg" alt="Velora Fashion Store logo" /><p>Modern fashion store system with product management, cart, WhatsApp ordering, and admin dashboard.</p></div>
+      <div><h3>Shop</h3><a href="#shop">Products</a><a href="#collections">Collections</a><a href="admin.html">Admin Panel</a></div>
+      <div><h3>System</h3><a href="#features">Features</a><a href="#contact">Demo</a><a href="README.txt">Guide</a></div>
+      <div><h3>Contact</h3><span id="footerPhone">+94 71 234 5678</span><span id="footerEmail">hello@velorastore.lk</span><span>© <span id="year"></span> Velora Fashion</span></div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
